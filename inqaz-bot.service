@@ -1,0 +1,29 @@
+[Unit]
+Description=Inqaz Bot — بوت إنقاذ طلاب تالته ثانوي
+After=network.target
+
+[Service]
+Type=simple
+User=root
+
+# ← عدّل المسار ده لمسار المشروع على السيرفر
+WorkingDirectory=/root/inqaz-bot
+
+# ← عدّل المسار ده لمسار Python
+ExecStart=/usr/bin/python3 /root/inqaz-bot/main.py
+
+# متغيرات البيئة ← عدّلهم بقيمك الحقيقية
+Environment=BOT_TOKEN=ضع_التوكن_هنا
+Environment=GEMINI_API_KEY=ضع_المفتاح_هنا
+Environment=ADMIN_IDS=ضع_الـ_ID_هنا
+
+# إعادة التشغيل التلقائي عند الفشل
+Restart=always
+RestartSec=10
+
+# اللوجات
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
